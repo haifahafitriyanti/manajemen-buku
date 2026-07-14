@@ -81,6 +81,8 @@ class _PageLoginState extends State<PageLogin> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.pinkAccent,
+        foregroundColor: Colors.white,
         title: const Text("Login"),
         centerTitle: true,
       ),
@@ -88,21 +90,24 @@ class _PageLoginState extends State<PageLogin> {
         child: Column(
           children: [
 
-            const SizedBox(height: 40),
-
-            const Icon(
-              Icons.menu_book,
-              size: 100,
-              color: Colors.blue,
-            ),
+            const SizedBox(height: 60),
 
             Padding(
               padding: const EdgeInsets.all(16),
               child: TextField(
                 controller: _usernameController,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
                   labelText: "Username",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(
+                      color: Colors.pinkAccent,
+                      width: 2,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -112,21 +117,32 @@ class _PageLoginState extends State<PageLogin> {
               child: TextField(
                 controller: _passwordController,
                 obscureText: true,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
                   labelText: "Password",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(
+                      color: Colors.pinkAccent,
+                      width: 2,
+                    ),
+                  ),
                 ),
               ),
             ),
 
             Padding(
               padding: const EdgeInsets.all(16),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: login,
-                  child: const Text("Login"),
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size(double.infinity, 50),
                 ),
+                onPressed: login,
+                child: const Text("Login"),
               ),
             ),
 

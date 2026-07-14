@@ -4,7 +4,10 @@ import 'package:manajemen_buku/models/model_buku.dart';
 import 'package:manajemen_buku/pages/page_detail_buku.dart';
 import 'package:manajemen_buku/pages/page_insert_buku.dart';
 import 'package:manajemen_buku/pages/page_login.dart';
+import 'package:manajemen_buku/pages/page_update_buku.dart';
 import 'package:manajemen_buku/services/api_service.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 
 class PageListBuku extends StatefulWidget {
   const PageListBuku({super.key});
@@ -66,12 +69,76 @@ class _PageListBukuState extends State<PageListBuku> {
     });
   }
 
+  Future<void> deleteBuku(String id) async {
+    try {
+      final response = await http.post(
+        Uri.parse(ApiService.urlDeleteBuku),
+        body: {
+          "id": id,
+        },
+      );
+
+      final data = jsonDecode(response.body);
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(data["message"]),
+        ),
+      );
+
+      if (data["is_success"] == true) {
+        setState(() {
+          _allBuku.clear();
+          futureBuku = ApiService.getDataBuku();
+        });
+      }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("Error : $e"),
+        ),
+      );
+    }
+  }
+
+  void konfirmasiHapus(String id) {
+    showDialog(
+      context: context,
+      builder: (_) {
+        return AlertDialog(
+          title: const Text("Hapus Buku"),
+          content: const Text("Apakah Anda yakin ingin menghapus buku ini?"),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text("Batal"),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red,
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+                deleteBuku(id);
+              },
+              child: const Text("Hapus"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isAdmin = level == "admin";
 
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.pinkAccent,
+        foregroundColor: Colors.white,
         title: Text(
           username != null
               ? "Selamat Datang $username"
@@ -92,7 +159,7 @@ class _PageListBukuState extends State<PageListBuku> {
               );
             },
             icon: const Icon(Icons.logout),
-          )
+          ),
         ],
       ),
 
@@ -130,10 +197,19 @@ class _PageListBukuState extends State<PageListBuku> {
                   onChanged: _onSearch,
                   decoration: InputDecoration(
                     hintText: "Cari judul buku",
-                    prefixIcon: const Icon(Icons.search),
+                    prefixIcon: const Icon(
+                      Icons.search,
+                      color: Colors.pinkAccent,
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(
+                        color: Colors.pinkAccent,
+                        width: 2,
+                      ),
+                    ),
                     border: OutlineInputBorder(
-                      borderRadius:
-                      BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
                 ),
@@ -167,12 +243,13 @@ class _PageListBukuState extends State<PageListBuku> {
 
       floatingActionButton: isAdmin
           ? FloatingActionButton(
+        backgroundColor: Colors.pinkAccent,
+        foregroundColor: Colors.white,
         onPressed: () {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) =>
-              const PageInsertBuku(),
+              builder: (_) => const PageInsertBuku(),
             ),
           );
         },
@@ -184,6 +261,11 @@ class _PageListBukuState extends State<PageListBuku> {
 
   Widget _buildItem(Datum buku, bool isAdmin) {
     return Card(
+      color: Colors.pink.shade50,
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
       margin: const EdgeInsets.symmetric(
         horizontal: 12,
         vertical: 8,
@@ -220,25 +302,31 @@ class _PageListBukuState extends State<PageListBuku> {
             ? Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-
             IconButton(
-              onPressed: () {
-                // halaman edit
-              },
               icon: const Icon(
                 Icons.edit,
-                color: Colors.orange,
+                color: Colors.blue,
               ),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => PageUpdateBuku(
+                      buku: buku,
+                    ),
+                  ),
+                );
+              },
             ),
 
             IconButton(
-              onPressed: () {
-                // hapus buku
-              },
               icon: const Icon(
                 Icons.delete,
                 color: Colors.red,
               ),
+              onPressed: () {
+                konfirmasiHapus(buku.id);
+              },
             ),
           ],
         )
@@ -248,8 +336,9 @@ class _PageListBukuState extends State<PageListBuku> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) =>
-                  PageDetailBuku(buku: buku),
+              builder: (_) => PageDetailBuku(
+                buku: buku,
+              ),
             ),
           );
         },

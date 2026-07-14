@@ -15,8 +15,13 @@ class PageDetailBuku extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Detail Buku"),
+        title: const Text(
+          "Detail Buku",
+          style: TextStyle(color: Colors.white),
+        ),
         centerTitle: true,
+        backgroundColor: Colors.pinkAccent,
+        iconTheme: const IconThemeData(color: Colors.white),
       ),
 
       body: SingleChildScrollView(
@@ -62,7 +67,11 @@ class PageDetailBuku extends StatelessWidget {
                   const SizedBox(height: 25),
 
                   Card(
-                    elevation: 2,
+                    elevation: 5,
+                    color: Colors.pink.shade50,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15),
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Column(

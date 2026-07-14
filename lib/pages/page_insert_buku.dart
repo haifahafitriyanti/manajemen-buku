@@ -129,6 +129,8 @@ class _PageInsertBukuState extends State<PageInsertBuku> {
     return Scaffold(
 
       appBar: AppBar(
+        backgroundColor: Colors.pinkAccent,
+        foregroundColor: Colors.white,
         title: const Text("Tambah Buku"),
       ),
 
@@ -147,9 +149,18 @@ class _PageInsertBukuState extends State<PageInsertBuku> {
 
                 TextFormField(
                   controller: judulController,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: "Judul Buku",
-                    border: OutlineInputBorder(),
+                    prefixIcon: const Icon(
+                      Icons.book,
+                      color: Colors.pinkAccent,
+                    ),
+                    filled: true,
+                    fillColor: Colors.pink.shade50,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                   validator: (v) =>
                   v!.isEmpty ? "Judul wajib diisi" : null,
@@ -159,9 +170,18 @@ class _PageInsertBukuState extends State<PageInsertBuku> {
 
                 TextFormField(
                   controller: pengarangController,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: "Pengarang",
-                    border: OutlineInputBorder(),
+                    prefixIcon: const Icon(
+                      Icons.person,
+                      color: Colors.pinkAccent,
+                    ),
+                    filled: true,
+                    fillColor: Colors.pink.shade50,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                   validator: (v) =>
                   v!.isEmpty ? "Pengarang wajib diisi" : null,
@@ -172,9 +192,18 @@ class _PageInsertBukuState extends State<PageInsertBuku> {
                 TextFormField(
                   controller: tahunController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: "Tahun Terbit",
-                    border: OutlineInputBorder(),
+                    prefixIcon: const Icon(
+                      Icons.calendar_month,
+                      color: Colors.pinkAccent,
+                    ),
+                    filled: true,
+                    fillColor: Colors.pink.shade50,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                   validator: (v) =>
                   v!.isEmpty ? "Tahun wajib diisi" : null,
@@ -185,9 +214,18 @@ class _PageInsertBukuState extends State<PageInsertBuku> {
                 TextFormField(
                   controller: stokController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: "Stok",
-                    border: OutlineInputBorder(),
+                    prefixIcon: const Icon(
+                      Icons.inventory,
+                      color: Colors.pinkAccent,
+                    ),
+                    filled: true,
+                    fillColor: Colors.pink.shade50,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: BorderSide.none,
+                    ),
                   ),
                   validator: (v) =>
                   v!.isEmpty ? "Stok wajib diisi" : null,
@@ -198,6 +236,14 @@ class _PageInsertBukuState extends State<PageInsertBuku> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.pinkAccent,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size(double.infinity, 50),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
                     onPressed: pilihGambar,
                     child: const Text("Pilih Cover"),
                   ),
@@ -219,29 +265,35 @@ class _PageInsertBukuState extends State<PageInsertBuku> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size(double.infinity, 50),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
                     onPressed: () {
-
                       if (_formKey.currentState!.validate()) {
-
                         if (_cover == null) {
-
-                          ScaffoldMessenger.of(context)
-                              .showSnackBar(
+                          ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content:
-                              Text("Pilih cover terlebih dahulu"),
+                              content: Text("Pilih cover terlebih dahulu"),
                             ),
                           );
-
                           return;
                         }
 
                         insertBuku();
-
                       }
-
                     },
-                    child: const Text("SIMPAN"),
+                    child: const Text(
+                      "SIMPAN",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
 
